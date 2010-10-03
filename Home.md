@@ -1,2 +1,2 @@
 - [General Documentation](http://markevans.github.com/dragonfly)
-- [Add-ons](Dragonfly-add-ons)
+- [Add-ons](wiki/Dragonfly-add-ons)
