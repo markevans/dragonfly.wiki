@@ -1,5 +1,4 @@
 This page acts as a listings page for dragonfly add-ons.
-If you want general Dragonfly Documentation, see [the docs](http://markevans.github.com/dragonfly) instead.
 
 Feel free to add your own add-on to the list below.
 It could be anything from a small code snippet to a full-on gem.
