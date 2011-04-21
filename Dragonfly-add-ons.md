@@ -6,38 +6,39 @@ It could be anything from a small code snippet to a full-on gem.
 You might want to include a name, brief description, author and link to a gist/repository/homepage.
 
 --------------------------------------------------------------------------------
-<h3>Contents</h3>
-[**Data stores**](#datastores)<br />
-[**Generators**](#generators) (creates something from nothing, e.g. text generation)<br />
-[**Processors**](#processors) (changes data, e.g. make image black and white)<br />
-[**Encoders**](#encoders) (changes format of data, e.g. convert to tiff)<br />
-[**Analysers**](#analysers)<br />
-[**Saved configurations**](#configurations)<br />
-[**Various**](#various) (e.g. gems which contain a combination of the above)<br />
-[**Misc**](#misc) (stuff which doesn't fit into the categories above)<br />
+### Contents
+
+* [**Data stores**](#datastores)
+* [**Generators**](#generators) (creates something from nothing, e.g. text generation)
+* [**Processors**](#processors) (changes data, e.g. make image black and white)
+* [**Encoders**](#encoders) (changes format of data, e.g. convert to tiff)
+* [**Analysers**](#analysers)
+* [**Saved configurations**](#configurations)
+* [**Various**](#various) (e.g. gems which contain a combination of the above)
+* [**Misc**](#misc) (stuff which doesn't fit into the categories above)
 
 --------------------------------------------------------------------------------
 
-<h2 id="datastores">Data stores</h2>
+## <a name="datastores"></a>Data stores
 - Add me!
 
-<h2 id="generators">Generators</h2>
+## <a name="generators"></a>Generators
 - Add me!
 
-<h2 id="processors">Processors</h2>
+## <a name="processors"></a>Processors
 - Add me!
 
-<h2 id="encoders">Encoders</h2>
+## <a name="encoders"></a>Encoders
 - Add me!
 
-<h2 id="analysers">Analysers</h2>
+## <a name="analysers"></a>Analysers
 - Add me!
 
-<h2 id="configurations">Saved configurations</h2>
+## <a name="configurations"></a>Saved configurations
 - Add me!
 
-<h2 id="various">Various</h2>
+## <a name="various"></a>Various
 - Add me!
 
-<h2 id="misc">Misc</h2>
+## <a name="misc"></a>Misc
 - Add me!
