@@ -20,7 +20,7 @@ You might want to include a name, brief description, author and link to a gist/r
 --------------------------------------------------------------------------------
 
 ## <a name="datastores"></a>Data stores
-- Add me!
+* [RemoteDataStore](https://github.com/afeld/magickly/blob/filters/lib/dragonfly/data_storage/remote_data_store.rb) - fetch images from remote urls (meaning the images are read-only - part of [magickly](https://github.com/afeld/magickly))
 
 ## <a name="generators"></a>Generators
 - Add me!
@@ -38,7 +38,7 @@ You might want to include a name, brief description, author and link to a gist/r
 - Add me!
 
 ## <a name="various"></a>Various
-- Add me!
+* [magickly](https://github.com/afeld/magickly) gem - image manipulation as a (plugin-able) service 
 
 ## <a name="misc"></a>Misc
 - Add me!
