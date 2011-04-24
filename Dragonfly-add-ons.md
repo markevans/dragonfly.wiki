@@ -41,4 +41,4 @@ You might want to include a name, brief description, author and link to a gist/r
 * [magickly](https://github.com/afeld/magickly) gem - image manipulation as a (plugin-able) service 
 
 ## <a name="misc"></a>Misc
-- Add me!
+* [dragonfly-rails](https://github.com/ritxi/dragonfly-rails) gem - add paperclip compatibility
