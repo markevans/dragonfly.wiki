@@ -38,8 +38,8 @@ You might want to include a name, brief description, author and link to a gist/r
 ## <a name="configurations"></a>Saved configurations
 - Add me!
 
-## <a name="various"></a>Various
-* [magickly](https://github.com/afeld/magickly) gem - image manipulation as a (plugin-able) service 
-
 ## <a name="misc"></a>Misc
 * [dragonfly-rails](https://github.com/ritxi/dragonfly-rails) gem - add paperclip compatibility
+* [magickly](https://github.com/afeld/magickly) gem - image manipulation as a (plugin-able) service
+* [dragonfly-ffmpeg](https://github.com/enmasse-entertainment/dragonfly-ffmpeg) - Jamie Winsor (<jamie@enmasse.com>) - Dragonfly plugin which encodes, analyzes videos.
+
