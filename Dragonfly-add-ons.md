@@ -20,7 +20,8 @@ You might want to include a name, brief description, author and link to a gist/r
 --------------------------------------------------------------------------------
 
 ## <a name="datastores"></a>Data stores
-* [RemoteDataStore](https://github.com/afeld/magickly/blob/filters/lib/dragonfly/data_storage/remote_data_store.rb) - fetch images from remote urls (meaning the images are read-only - part of [magickly](https://github.com/afeld/magickly))
+* [RemoteDataStore]
+(https://github.com/afeld/magickly/blob/master/lib/dragonfly/data_storage/remote_data_store.rb) - fetch images from remote urls (meaning the images are read-only - part of [magickly](https://github.com/afeld/magickly))
 * [MogileFSDataStore](https://github.com/enmasse-entertainment/dragonfly-mogilefs) - Jamie Winsor (<jamie@enmasse.com>) - retrieve and store in [MogileFS](http://danga.com/mogilefs/), a distributed file store
 
 ## <a name="generators"></a>Generators
