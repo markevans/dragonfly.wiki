@@ -28,7 +28,7 @@ You might want to include a name, brief description, author and link to a gist/r
 - Add me!
 
 ## <a name="processors"></a>Processors
-- Add me!
+- Resize and pad an image: `.process(:convert, '-resize 186x104 -background white -gravity center -extent 186x104').url`
 
 ## <a name="encoders"></a>Encoders
 - Add me!
@@ -45,4 +45,3 @@ You might want to include a name, brief description, author and link to a gist/r
 
 ## <a name="misc"></a>Misc
 * [dragonfly-rails](https://github.com/ritxi/dragonfly-rails) gem - add paperclip compatibility
-
