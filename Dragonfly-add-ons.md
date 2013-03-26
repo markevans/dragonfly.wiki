@@ -30,6 +30,7 @@ You might want to include a name, brief description, author and link to a gist/r
 
 ## <a name="processors"></a>Processors
 - Resize and pad an image: `.process(:convert, '-resize 186x104 -background white -gravity center -extent 186x104').url`
+- [Watermark](http://www.tablexi.com/blog/2013/03/how-to-add-watermarks-to-your-photos/developers/)
 
 ## <a name="encoders"></a>Encoders
 - Add me!
