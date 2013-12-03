@@ -11,9 +11,8 @@ You might want to include a name, brief description, author and link to a gist/r
 * [**Data stores**](#datastores)
 * [**Generators**](#generators) (creates something from nothing, e.g. text generation)
 * [**Processors**](#processors) (changes data, e.g. make image black and white)
-* [**Encoders**](#encoders) (changes format of data, e.g. convert to tiff)
 * [**Analysers**](#analysers)
-* [**Saved configurations**](#configurations)
+* [**Plugins**](#plugins)
 * [**Various**](#various) (e.g. gems which contain a combination of the above)
 * [**Misc**](#misc) (stuff which doesn't fit into the categories above)
 
@@ -32,13 +31,10 @@ You might want to include a name, brief description, author and link to a gist/r
 - Resize and pad an image: `.process(:convert, '-resize 186x104 -background white -gravity center -extent 186x104').url`
 - [Watermark](http://www.tablexi.com/blog/2013/03/how-to-add-watermarks-to-your-photos/developers/) - Bradley Schaefer (<bradley@tablexi.com>)
 
-## <a name="encoders"></a>Encoders
-- Add me!
-
 ## <a name="analysers"></a>Analysers
 - Add me!
 
-## <a name="configurations"></a>Saved configurations
+## <a name="plugins"></a>Plugins
 - Add me!
 
 ## <a name="misc"></a>Various
