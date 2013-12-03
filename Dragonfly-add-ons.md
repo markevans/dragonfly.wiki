@@ -28,7 +28,7 @@ You might want to include a name, brief description, author and link to a gist/r
 - Add me!
 
 ## <a name="processors"></a>Processors
-- Resize and pad an image: `.process(:convert, '-resize 186x104 -background white -gravity center -extent 186x104').url`
+- Resize and pad an image: `.convert('-resize 186x104 -background white -gravity center -extent 186x104')`
 - [Watermark](http://www.tablexi.com/blog/2013/03/how-to-add-watermarks-to-your-photos/developers/) - Bradley Schaefer (<bradley@tablexi.com>)
 
 ## <a name="analysers"></a>Analysers
