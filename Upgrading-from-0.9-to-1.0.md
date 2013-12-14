@@ -184,7 +184,7 @@ url_host '...'
 protect_from_dos_attacks true
 secret 'This is my secret yeh!!'
 ```
-
+-----------------------
 ```ruby
 c.register_mime_type(:egg, 'fried/egg')
 ```
@@ -192,7 +192,7 @@ is now
 ```ruby
 mime_type 'egg', 'fried/egg'
 ```
-
+------------------------
 ```ruby
 c.define_url do ... end
 end
