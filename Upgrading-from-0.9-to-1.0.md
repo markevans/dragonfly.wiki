@@ -274,6 +274,7 @@ app.configure do
   processor MyCropProcessor.new
 end
 ```
+This way processors can individually implement `update_url` to update the url when they're used (see http://markevans.github.io/dragonfly/processors/#implementing-the-processor).
 
 The same goes for analysers and generators.
 
