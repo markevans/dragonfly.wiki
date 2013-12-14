@@ -86,60 +86,240 @@ These have all been extracted into their own gems:
   - Mongo: https://github.com/markevans/dragonfly-mongo_data_store
   - Couch: https://github.com/markevans/dragonfly-couch_data_store
 
+#### Custom Data Stores
+Instead of implementing `store` and `retrieve`, these should respond to `write` and `read`.
+They are much the same, although they take a `Dragonfly::Content` object now, not a `Dragonfly::TempObject` (which has a similar interface, plus a few extra things like `mime_type`).
+
+Content not found is signalled by returning `nil` from `read`, not by raising a `Dragonfly::DataStorage::DataNotFound` error.
+
+### Rails
+The file 'dragonfly/rails/images' no longer exists - instead use the provided generator
+```
+rails generate dragonfly
+```
+Rack::Cache is NOT inserted by Dragonfly - see http://markevans.github.io/dragonfly/rails for more info.
+
+### Metadata
+Meta data is now assumed to be *serializable to and from JSON*, so e.g. `image.meta[:name]` should become `image.meta['name']`
+
 ### Misc config options
 Below are a some more version 0.9 configuration options and their 1.0 equivalents
 
-  c.cache_duration = 3600*24*365*2                      # defaults to 1 year # (1 year)
-  c.fallback_mime_type = 'something/mental'             # defaults to application/octet-stream
-  c.log = Logger.new($stdout)                           # defaults to Logger.new('/var/tmp/dragonfly.log')
-  c.trust_file_extensions = false                       # defaults to true
+```ruby
+c.response_headers['X-Something'] = '...'
+```
+is now
+```ruby
+response_header 'X-Something', '...'
+```
 
-  c.url_format = '/images/:job/:basename.:format'       # defaults to '/:job/:basename.:format'
-  c.url_host = 'http://some.domain.com:4000'            # defaults to nil
+```ruby
+c.cache_duration = 1000000
+c.content_filename = proc{...}
+c.content_disposition = :attachment
+```
+no longer exist - you can customise these response headers yourself using
+```ruby
+response_header 'Cache-Control', 'public, max-age=1000000'
+response_header 'Content-Disposition' do |job, request, headers|
+  'attachment; filename="..."'
+end
+```
 
-  c.content_filename = proc{|job, request|              # defaults to the original name, with modified ext if encoded
-    "file.#{job.ext}"
-  }
-  c.content_disposition = :attachment                   # defaults to nil (use the browser default)
+```ruby
+c.allow_fetch_file = true
+c.allow_fetch_url = true
+```
+have been replaced by whitelists
 
-  c.protect_from_dos_attacks = true                     # defaults to false - adds a SHA parameter on the end of urls
-  c.secret = 'This is my secret yeh!!'                  # should set this if concerned about DOS attacks
+```ruby
+  fetch_file_whitelist [
+    "/home/images",
+    /public/
+  ]
 
-  c.analyser.register(MyAnalyser)                       # See 'Analysers' for more details
-  c.processor.register(MyProcessor, :type => :fig)      # See 'Processing' for more details
-  c.encoder.register(MyEncoder) do |e|                  # See 'Encoding' for more details
-    e.some_value = 'geg'
+  fetch_url_whitelist [
+    "http://localhost:5000/image.png",
+    /some\.domain/
+  ]
+```
+
+If you need pre-Dragonfly-v0.9.12 urls to work, you'll need to do
+```ruby
+allow_legacy_urls true
+```
+which now defaults to false.
+
+```ruby
+c.fallback_mime_type = 'something/mental'
+```
+no longer exists (not really necessary)
+
+```ruby
+c.log = Logger.new($stdout)
+```
+is no longer done on a per-app basis, but for the whole of Dragonfly:
+```ruby
+Dragonfly.logger = Logger.new($stdout)
+```
+
+```ruby
+c.trust_file_extensions = false
+```
+no longer exists. The mime type for the response "Content-Type" header is derived from the file extension (i.e. the extension is implicitly trusted). If you want to do any format validation or customise the "Content-Type" response header then they can do that yourself according to the requirements of your app.
+
+```ruby
+c.url_format = '...'
+c.url_host = '...'
+c.protect_from_dos_attacks = true
+c.secret = 'This is my secret yeh!!'
+```
+simply become
+```ruby
+url_format '...'
+url_host '...'
+protect_from_dos_attacks true
+secret 'This is my secret yeh!!'
+```
+
+```ruby
+c.register_mime_type(:egg, 'fried/egg')
+```
+is now
+```ruby
+mime_type 'egg', 'fried/egg'
+```
+
+```ruby
+c.define_url do ... end
+end
+c.server.before_serve do ... end
+```
+is now
+```ruby
+define_url do ... end
+end
+before_serve do ... end
+```
+(note no `.server`)
+
+### Processors, Analysers, etc.
+There are no longer "encoders" - they were much the same as processors anyway, with the added ability to change the url and Content-Type response to reflect the new format, (e.g. jpeg -> png). Processors can now do this anyway so any "encoding" is now just done by processors.
+
+Arguments passed to processors should be *serializable to and from JSON*
+
+Processors now define a method on Job/Attachment objects, so instead of using
+```ruby
+image.process(:optimize, 30)
+```
+you can use
+```ruby
+image.optimize(30)
+```
+
+Previously registered processors took a `Dragonfly::TempObject` and returned something
+```ruby
+c.processor.add :optimize do |temp_object, amount|
+  tempfile = Tempfile.new(['dragonfly','png'])
+  tempfile.binmode
+  tempfile.close
+  `optimize -a#{amount} -out "#{tempfile.path}" "#{temp_object.path}"`
+  tempfile
+end
+```
+Now they take a `Dragonfly::Content`, and update it, rather than returning anything. It has convenience methods to make using the shell and using other processors easier.
+```ruby
+processor :optimize do |content, amount|
+  content.shell_update, ext: 'png' do |old_path, new_path|
+    "optimize -a#{amount} -out #{old_path} #{new_path}"
   end
-  c.generator.register(MyGenerator)                     # See 'Generators' for more details
+end
+```
+Note `c.processor.add` simply becomes `processor`.
 
-  c.register_mime_type(:egg, 'fried/egg')               # See 'MimeTypes' for more details
-
-  c.job :black_and_white do |size|                      # Job shortcut - lets you do image.black_and_white('30x30')
-    process :greyscale
-    process :thumb, size
-    encode  :gif
+Previously you could register all the public methods of a class as processors
+```ruby
+class MyProcessor
+  def resize
+    # ...
   end
-
-  c.define_url do |app, job, opts|                      # allows overriding urls - defaults to
-    if job.step_types == [:fetch]                       #   app.server.url_for(job, opts)
-      app.datastore.url_for(job.uid)
-    else
-      app.server.url_for(job, opts)
-    end
+  
+  def crop
+    # ...
   end
+end
 
-  c.server.before_serve do |job, env|                   # allows you to do something before content is served
-    # do something
+app.configure do |c|
+  c.processor.register(MyProcessor) # registers resize and crop
+end
+```
+
+You can no longer do this, and must register each in turn, either as a block or as an object that responsds to `call`
+```ruby
+class MyCropProcessor
+  def call
+    # ...
   end
+end
 
-  c.response_headers['X-Something'] = 'Custom header'   # You can set custom response headers
-  c.response_headers['summink'] = proc{|job, request|   # either directly or via a callback
-    job.image? ? 'image yo' : 'not an image'
-  }
+app.configure do
+  processor :resize do
+    # ...
+  end
+  processor MyCropProcessor.new
+end
+```
 
-  # When using ImageMagick only...
-  c.convert_command = "/opt/local/bin/convert"          # defaults to "convert"
-  c.identify_command = "/opt/local/bin/identify"        # defaults to "identify"
-  c.log_commands = true                                 # defaults to false
+The same goes for analysers and generators.
+
+Previously you could define a shortcut using `job`, e.g. to do
+```ruby
+image.black_and_white('30x30')
+```
+we'd configure
+```ruby
+c.job :black_and_white do |size|
+  process :greyscale
+  process :thumb, size
+  encode  :gif
+end
+```
+
+This is unnecessary, because defining a `black_and_white` processor now defines a `black_and_white` method on Job/Attachment objects, and processors can now access other processors using `Content#process!`.
+So instead of using `job` we just define another processor
+```ruby
+processor :black_and_white do |content, size|
+  content.process!(:greyscale)
+  content.process!(:thumb, size)
+  content.process!(:encode, 'gif')
+```
+Actually we could have used `content.process!(:thumb, size, 'format' => 'gif')` in the example above but you get the idea.
+
+### Plugins
+Previously we used
+```ruby
+app.configure_with(:imagemagick)
+```
+We can still do this, but it's easier to use `plugin` inside a configuration block:
+```ruby
+plugin :imagemagick
+```
+
+Custom plugins now need to implement `call`, not `apply_configuration`.
+
+Previously you could customise imagemagick using
+```ruby
+app.configure do |c|
+  c.convert_command = "/opt/local/bin/convert"
+  c.identify_command = "/opt/local/bin/identify"
+  c.log_commands = true
+end
+```
+Now these are passed to the call to `plugin`, and `log_commands` doesn't exist (it does log shell commands when the logger is set to debug mode).
+```ruby
+app.configure do
+  plugin :imagemagick,
+    convert_command: "/opt/local/bin/convert"
+    identify_command: "/opt/local/bin/identify"
 end
 ```
