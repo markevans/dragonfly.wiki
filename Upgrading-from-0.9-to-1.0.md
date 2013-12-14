@@ -103,7 +103,7 @@ Rack::Cache is NOT inserted by Dragonfly - see http://markevans.github.io/dragon
 Meta data is now assumed to be *serializable to and from JSON*, so e.g. `image.meta[:name]` should become `image.meta['name']`
 
 ### Misc config options
-Below are a some more version 0.9 configuration options and their 1.0 equivalents
+Below are some more version 0.9 configuration options and their 1.0 equivalents
 
 ```ruby
 c.response_headers['X-Something'] = '...'
@@ -112,7 +112,7 @@ is now
 ```ruby
 response_header 'X-Something', '...'
 ```
-
+and
 ```ruby
 c.cache_duration = 1000000
 c.content_filename = proc{...}
@@ -126,6 +126,7 @@ response_header 'Content-Disposition' do |job, request, headers|
 end
 ```
 
+If using `fetch_file` and `fetch_url`:
 ```ruby
 c.allow_fetch_file = true
 c.allow_fetch_url = true
@@ -163,10 +164,12 @@ is no longer done on a per-app basis, but for the whole of Dragonfly:
 Dragonfly.logger = Logger.new($stdout)
 ```
 
+The following no longer exists:
 ```ruby
 c.trust_file_extensions = false
 ```
-no longer exists. The mime type for the response "Content-Type" header is derived from the file extension (i.e. the extension is implicitly trusted). If you want to do any format validation or customise the "Content-Type" response header then they can do that yourself according to the requirements of your app.
+The mime type for the response "Content-Type" header is derived from the file extension (i.e. the extension is implicitly trusted). If you want to do any format validation or customise the "Content-Type" response header then they can do that yourself according to the requirements of your app.
+
 
 ```ruby
 c.url_format = '...'
