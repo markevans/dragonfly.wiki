@@ -170,7 +170,7 @@ c.trust_file_extensions = false
 ```
 The mime type for the response "Content-Type" header is derived from the file extension (i.e. the extension is implicitly trusted). If you want to do any format validation or customise the "Content-Type" response header then they can do that yourself according to the requirements of your app.
 
-
+URL options:
 ```ruby
 c.url_format = '...'
 c.url_host = '...'
@@ -184,7 +184,8 @@ url_host '...'
 protect_from_dos_attacks true
 secret 'This is my secret yeh!!'
 ```
------------------------
+
+Mime-types:
 ```ruby
 c.register_mime_type(:egg, 'fried/egg')
 ```
@@ -192,7 +193,8 @@ is now
 ```ruby
 mime_type 'egg', 'fried/egg'
 ```
-------------------------
+
+Remote serving options:
 ```ruby
 c.define_url do ... end
 end
