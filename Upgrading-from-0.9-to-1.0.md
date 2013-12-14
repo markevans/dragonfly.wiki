@@ -297,6 +297,7 @@ processor :black_and_white do |content, size|
   content.process!(:greyscale)
   content.process!(:thumb, size)
   content.process!(:encode, 'gif')
+end
 ```
 Actually we could have used `content.process!(:thumb, size, 'format' => 'gif')` in the example above but you get the idea.
 
