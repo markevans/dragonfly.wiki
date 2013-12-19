@@ -330,3 +330,10 @@ app.configure do
     identify_command: "/opt/local/bin/identify"
 end
 ```
+
+### Logger
+The default logger will now be `dragonfly.log`
+Set it to Rails.logger to streamline it.
+````ruby
+Dragonfly.logger = Rails.logger
+````
