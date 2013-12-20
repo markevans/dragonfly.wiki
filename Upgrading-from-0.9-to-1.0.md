@@ -16,10 +16,10 @@ Here is a basic flow for upgrading most rails apps.
     `Rails.application.middleware.use Dragonfly::Middleware, :images`
     `Rails.application.middleware.use Dragonfly::Middleware, :assets`
 7. Check correct usage of rack-cache - see http://markevans.github.io/dragonfly/rails/#caching
-8. Update dragonfly.rb with any custom configuration you had in old_dragonfly.rb, but with the new syntax - see https://github.com/markevans/dragonfly/wiki/Upgrading-from-0.9-to-1.0#misc-config-options and https://github.com/markevans/dragonfly/wiki/Upgrading-from-0.9-to-1.0#custom-processors-analysers-and-generators below
+8. Update dragonfly.rb with any custom configuration you had in old_dragonfly.rb, but with the new syntax - see the sections below for more details
 9. Change `xxx_accessor` to `dragonfly_accessor` in models
   - If using multiple Dragonfly apps then add the `:app` option to specify which app the accessor refers to (not necessary if only using one) e.g. `dragonfly_accessor :app => :images`
-10. See https://github.com/markevans/dragonfly/wiki/Upgrading-from-0.9-to-1.0#imagemagick-changes below for any changes in imagemagick processors/generators
+10. See [#imagemagick-changes] below for any changes in imagemagick processors/generators
 
 That should be about it!!
 
