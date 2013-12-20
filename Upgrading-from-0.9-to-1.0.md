@@ -21,7 +21,7 @@ Here is a basic flow for upgrading most rails apps.
   - If using multiple Dragonfly apps then add the `:app` option to specify which app the accessor refers to (not necessary if only using one) e.g. `dragonfly_accessor :app => :images`
 10. See "ImageMagick Changes" below for any changes in imagemagick processors/generators
 
-That should be about it!!
+Phew! Hopefully that is all!!
 
 ###Dragonfly apps
 
@@ -237,6 +237,8 @@ before_serve do ... end
 `.strip`, `.crop`, `.flip`, `.flop`, `.resize`, `.resize_and_crop` and `.greyscale` processors no longer exist - use `thumb` instead or you can easily create your own processor
 
 `.depth`, `.number_of_colours` no longer exist - create your own analyser
+
+`.convert("some args", :jpg)` becomes `.convert("some args", "format" => "jpg")`
 
 `.generate(:plain, 400, 300, colour, :format => :gif)` becomes `.generate(:plain, 400, 300, 'color' => colour, 'format' => 'gif')`
 
