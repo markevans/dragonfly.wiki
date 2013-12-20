@@ -19,7 +19,7 @@ Here is a basic flow for upgrading most rails apps.
 8. Update dragonfly.rb with any custom configuration you had in old_dragonfly.rb, but with the new syntax - see the sections below for more details
 9. Change `xxx_accessor` to `dragonfly_accessor` in models
   - If using multiple Dragonfly apps then add the `:app` option to specify which app the accessor refers to (not necessary if only using one) e.g. `dragonfly_accessor :app => :images`
-10. See [#imagemagick-changes] below for any changes in imagemagick processors/generators
+10. See "ImageMagick Changes" below for any changes in imagemagick processors/generators
 
 That should be about it!!
 
@@ -232,7 +232,15 @@ before_serve do ... end
 (note no `.server`)
 
 ### ImageMagick Changes
+`.jpg`, `.png` and `.gif` processors no longer exist - use `encode('png')` instead or create your own processor.
 
+`.strip`, `.crop`, `.flip`, `.flop`, `.resize`, `.resize_and_crop` and `.greyscale` processors no longer exist - use `thumb` instead or you can easily create your own processor
+
+`.depth`, `.number_of_colours` no longer exist - create your own analyser
+
+`.generate(:plain, 400, 300, colour, :format => :gif)` becomes `.generate(:plain, 400, 300, 'color' => colour, 'format' => 'gif')`
+
+`.generate(:plasma, 10, 10, :gif)` becomes `.generate(:plasma, 10, 10, 'format' => 'gif')`
 
 ### Custom Processors, Generators and Analysers
 There are no longer "encoders" - they were much the same as processors anyway, with the added ability to change the url and Content-Type response to reflect the new format, (e.g. jpeg -> png). Processors can now do this anyway so any "encoding" is now just done by processors.
