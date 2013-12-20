@@ -244,6 +244,23 @@ before_serve do ... end
 
 `.generate(:plasma, 10, 10, :gif)` becomes `.generate(:plasma, 10, 10, 'format' => 'gif')`
 
+Previously you could customise imagemagick using
+```ruby
+app.configure do |c|
+  c.convert_command = "/opt/local/bin/convert"
+  c.identify_command = "/opt/local/bin/identify"
+  c.log_commands = true
+end
+```
+Now these are passed to the call to `plugin`, and `log_commands` doesn't exist (it does log shell commands when the logger is set to debug mode).
+```ruby
+app.configure do
+  plugin :imagemagick,
+    convert_command: "/opt/local/bin/convert"
+    identify_command: "/opt/local/bin/identify"
+end
+```
+
 ### Custom Processors, Generators and Analysers
 There are no longer "encoders" - they were much the same as processors anyway, with the added ability to change the url and Content-Type response to reflect the new format, (e.g. jpeg -> png). Processors can now do this anyway so any "encoding" is now just done by processors.
 
@@ -349,23 +366,6 @@ plugin :imagemagick
 ```
 
 Custom plugins now need to implement `call`, not `apply_configuration`.
-
-Previously you could customise imagemagick using
-```ruby
-app.configure do |c|
-  c.convert_command = "/opt/local/bin/convert"
-  c.identify_command = "/opt/local/bin/identify"
-  c.log_commands = true
-end
-```
-Now these are passed to the call to `plugin`, and `log_commands` doesn't exist (it does log shell commands when the logger is set to debug mode).
-```ruby
-app.configure do
-  plugin :imagemagick,
-    convert_command: "/opt/local/bin/convert"
-    identify_command: "/opt/local/bin/identify"
-end
-```
 
 ### Logger
 The default logger will now be `dragonfly.log`
