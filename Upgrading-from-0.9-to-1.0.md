@@ -305,7 +305,7 @@ app.configure do
   processor :resize do
     # ...
   end
-  processor MyCropProcessor.new
+  processor :crop, MyCropProcessor.new
 end
 ```
 This way processors can individually implement `update_url` to update the url when they're used (optional - see http://markevans.github.io/dragonfly/processors/#implementing-the-processor).
