@@ -279,11 +279,11 @@ Note `c.processor.add` simply becomes `processor`.
 Previously you could register all the public methods of a class as processors
 ```ruby
 class MyProcessor
-  def resize
+  def resize(temp_object, *args)
     # ...
   end
   
-  def crop
+  def crop(temp_object, *args)
     # ...
   end
 end
@@ -293,16 +293,16 @@ app.configure do |c|
 end
 ```
 
-You can no longer do this, and must register each in turn, either as a block or as an object that responsds to `call`
+You can no longer do this, and must register each in turn, either as a block or as an object that responds to `call`
 ```ruby
 class MyCropProcessor
-  def call
+  def call(content, *args)
     # ...
   end
 end
 
 app.configure do
-  processor :resize do
+  processor :resize do |content, *args|
     # ...
   end
   processor :crop, MyCropProcessor.new
