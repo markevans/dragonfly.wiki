@@ -16,7 +16,7 @@ Here is a basic flow for upgrading most rails apps.
     `Rails.application.middleware.use Dragonfly::Middleware, :images`
     `Rails.application.middleware.use Dragonfly::Middleware, :assets`
 7. Check correct usage of rack-cache - see http://markevans.github.io/dragonfly/rails/#caching
-8. Update dragonfly.rb with any custom configuration you had in old_dragonfly.rb, but with the new syntax - see the sections below for more details
+8. Update dragonfly.rb with any custom configuration you had in old_dragonfly.rb, but with the new syntax - see the sections below for more details. Afterwards you can delete old_dragonfly.rb
 9. Change `xxx_accessor` to `dragonfly_accessor` in models
   - If using multiple Dragonfly apps then add the `:app` option to specify which app the accessor refers to (not necessary if only using one) e.g. `dragonfly_accessor :app => :images`
 10. See "ImageMagick Changes" below for any changes in imagemagick processors/generators
