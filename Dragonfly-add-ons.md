@@ -23,6 +23,7 @@ You might want to include a name, brief description, author and link to a gist/r
 (https://github.com/afeld/magickly/blob/master/lib/dragonfly/data_storage/remote_data_store.rb) - fetch images from remote urls (meaning the images are read-only - part of [magickly](https://github.com/afeld/magickly))
 * [MogileFSDataStore](https://github.com/enmasse-entertainment/dragonfly-mogilefs) - Jamie Winsor (<jamie@enmasse.com>) - retrieve and store in [MogileFS](http://danga.com/mogilefs/), a distributed file store
 * [RelationalDataStore](https://github.com/captainmike/dragonfly/blob/master/lib/dragonfly/data_storage/relational_data_store.rb) - Captain Mike (<mike@captain-refactor.co.za>) - store files in a relational database (such as SQLite or PostgreSQL)
+* The [dragonfly-activerecord](https://github.com/mezis/dragonfly-activerecord#dragonfly-activerecord) gem is a drop-in, database-backed store implementation, tested with Ruby 1.9 to 2.1, with SQLite, MySQL, or PostgreSQL.
 
 ## <a name="generators"></a>Generators
 - Add me!
