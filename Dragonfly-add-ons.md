@@ -24,6 +24,7 @@ You might want to include a name, brief description, author and link to a gist/r
 * [MogileFSDataStore](https://github.com/enmasse-entertainment/dragonfly-mogilefs) - Jamie Winsor (<jamie@enmasse.com>) - retrieve and store in [MogileFS](http://danga.com/mogilefs/), a distributed file store
 * [RelationalDataStore](https://github.com/captainmike/dragonfly/blob/master/lib/dragonfly/data_storage/relational_data_store.rb) - Captain Mike (<mike@captain-refactor.co.za>) - store files in a relational database (such as SQLite or PostgreSQL)
 * The [dragonfly-activerecord](https://github.com/mezis/dragonfly-activerecord#dragonfly-activerecord) gem is a drop-in, database-backed store implementation, tested with Ruby 1.9 to 2.1, with SQLite, MySQL, or PostgreSQL.
+*[Dropbox data store](https://github.com/dleavitt/dragonfly-dropbox_data_store) - Dropbox-backed data store. Much easier to manage than S3.
 
 ## <a name="generators"></a>Generators
 - Add me!
