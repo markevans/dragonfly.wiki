@@ -4,7 +4,7 @@ Most of the changes in 1.0 affect the configuration and writing custom processor
 Here is a basic flow for upgrading most rails apps.
 
 1. comment out references in your code to `Dragonfly[:my_app_name]` and model dragonfly accessors (e.g. `image_accessor`)
-2. update Gemfile to dragonfly `"~>1.0.1"` and bundle install
+2. update Gemfile to dragonfly `"~>1.0.3"` and bundle install
 3. `mv config/initializers/dragonfly.rb old_dragonfly.rb` (keeping it temporarily for reference)
 4. `rails generate dragonfly` to generate a new config/initializers/dragonfly.rb
 5. Update references to Dragonfly apps anywhere in your code
