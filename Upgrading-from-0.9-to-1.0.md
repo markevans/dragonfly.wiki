@@ -11,8 +11,8 @@ Here is a basic flow for upgrading most rails apps.
   - If you're using just one Dragonfly app (the default) then e.g. `Dragonfly[:images]` becomes `Dragonfly.app`
   - If you're using more then one then e.g. `Dragonfly[:images]` and `Dragonfly[:assets]` becomes `Dragonfly.app(:images)` and `Dragonfly.app(:assets)`
 6. Check insertion of Dragonfly::Middleware (in dragonfly.rb/application.rb/environment files)
-  - If using just one Dragonfly app then it should already be inserted in config/initializers/dragonfly.rb so you can remove it from other places
-  - If you're using more than one Dragonfly app then add a line for each
+  - If using just one Dragonfly app then it should already be inserted in config/initializers/dragonfly.rb so you can remove it from other places (like application.rb, <environment>.rb, etc.)
+  - If you're using more than one Dragonfly app then add a line for each in config/initializers/dragonfly.rb
     `Rails.application.middleware.use Dragonfly::Middleware, :images`
     `Rails.application.middleware.use Dragonfly::Middleware, :assets`
 7. Check correct usage of rack-cache - see http://markevans.github.io/dragonfly/rails/#caching
