@@ -9,7 +9,7 @@ Here is a basic flow for upgrading most rails apps.
 4. `rails generate dragonfly` to generate a new config/initializers/dragonfly.rb
 5. Update references to Dragonfly apps anywhere in your code
   - If you're using just one Dragonfly app (the default) then e.g. `Dragonfly[:images]` becomes `Dragonfly.app`
-  - If you're using more then one then e.g. `Dragonfly[:images]` and `Dragonfly[:assets]` becomes `Dragonfly.app(:images)` and `Dragonfly.app(:assets)`
+  - If you're using more than one then e.g. `Dragonfly[:images]` and `Dragonfly[:assets]` becomes `Dragonfly.app(:images)` and `Dragonfly.app(:assets)`
 6. Check insertion of Dragonfly::Middleware (in dragonfly.rb/application.rb/environment files)
   - If using just one Dragonfly app then it should already be inserted in config/initializers/dragonfly.rb so you can remove it from other places (like application.rb, <environment>.rb, etc.)
   - If you're using more than one Dragonfly app then add a line for each in config/initializers/dragonfly.rb
