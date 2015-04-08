@@ -40,7 +40,7 @@ You might want to include a name, brief description, author and link to a gist/r
 - Add me!
 
 ## <a name="plugins"></a>Plugins
-- Add me!
+* [imagemagick](http://markevans.github.io/dragonfly/imagemagick/) - A plugin for configuring an ImageMagick integration.
 
 ## <a name="misc"></a>Various
 * [magickly](https://github.com/afeld/magickly) gem - image manipulation as a (plugin-able) service
