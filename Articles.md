@@ -1,4 +1,4 @@
-Feel free to add relevant articles here, however *please* don't add just anything as the list will become too big and unusable.
+Feel free to add relevant articles here, however **please** don't add just anything as the list will become too big and unusable.
 
 Place newest articles at the top.
 
