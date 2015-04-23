@@ -1,5 +1,10 @@
 Please add the newest articles at the top. Use the same format as the others, including title, url, date and author. Thanks!
 
+- **Boosting dragonfly with nginx**
+http://lambda.fortytools.com/post/87819251971/boosting-dragonfly-with-nginx
+June 2014
+on lambda
+
 - **Dragonfly, ImageMagick and memory bloat**
 http://astrails.com/blog/2014/7/28/dragonfly-imagemagick-and-memory-bloat
 July 28th, 2014
