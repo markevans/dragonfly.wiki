@@ -1,5 +1,10 @@
 Please add the newest articles at the top. Use the same format as the others, including title, url, date and author. Thanks!
 
+- **Dragonfly, ImageMagick and memory bloat**
+http://astrails.com/blog/2014/7/28/dragonfly-imagemagick-and-memory-bloat
+July 28th, 2014
+Boris Nadion (Astrails)
+
 - **Asynchronous File Uploads in Rails**
 http://www.sitepoint.com/asynchronous-file-uploads-rails/
 July 2nd, 2014
