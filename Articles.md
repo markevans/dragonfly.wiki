@@ -1,4 +1,8 @@
-Please add the newest articles at the top. Use the same format as the others, including title, url, date and author. Thanks!
+Feel free to add relevant articles here, however *please* don't add just anything as the list will become too big and unusable.
+
+Place newest articles at the top.
+
+Use the same format as the others, including title, url, date and author. Thanks!
 
 - **Dragonfly, ImageMagick and memory bloat**
 http://astrails.com/blog/2014/7/28/dragonfly-imagemagick-and-memory-bloat
