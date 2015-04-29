@@ -75,6 +75,7 @@ Dragonfly.app(:private).configure do
   before_serve do |job, env|
     user = env['warden'].user :user # get devise user from scope 'user'
     throw :halt, [401, {"Content-Type" => "text/plain"}, ["Unauthorized"]] unless user
+    # throw :halt, [400, {"Content-Type" => "text/plain"}, ["Bad Request"]] if job.step_types != [:fetch] # only allow download
 
     # get Media Object the uid belongs to to check authorization.
     # warning: if processors are present which allow multiple fetches authorization is performed only for one of them
