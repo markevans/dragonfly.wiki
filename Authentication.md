@@ -42,7 +42,7 @@ end
 MyApp::Application.routes.draw do
   get "/download/*uid", format: false, to: Dragonfly.app(:private).endpoint { |params, app, env|
     user = env['warden'].user :user
-    file = FileDownload.where(file_uid: params[:uid]).first
+    file = Media.where(file_uid: params[:uid]).first
     if file and user and file.user_id == user.id
       app.fetch params[:uid]
     end
@@ -59,7 +59,7 @@ MyApp::Application.routes.draw do
 
     if job.fetch_step
       user = env['warden'].user :user
-      file = FileDownload.where(file_uid: job.fetch_step.uid).first
+      file = Media.where(file_uid: job.fetch_step.uid).first
       if file and user and file.user_id == user.id
         app.fetch job.fetch_step.uid
       end
@@ -79,7 +79,7 @@ Dragonfly.app(:private).configure do
     # get Media Object the uid belongs to to check authorization.
     # warning: if processors are present which allow multiple fetches authorization is performed only for one of them
     if job.fetch_step
-      file = FileDownload.where(file_uid: job.fetch_step.uid).first
+      file = Media.where(file_uid: job.fetch_step.uid).first
       if file
         if file.user_id == user.id
           # allow if user_id matches
