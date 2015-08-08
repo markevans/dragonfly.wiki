@@ -30,7 +30,7 @@ You might want to include a name, brief description, author and link to a gist/r
 * [Dropbox data store](https://github.com/dleavitt/dragonfly-dropbox_data_store) - Dropbox-backed data store. Much easier to manage than S3.
 
 ## <a name="generators"></a>Generators
-- Add me!
+* initial_avatar - generates Gmail style initials avatars. Accepts options text color, background color, size, and font. This generator is available as part of the [avatar_magick](https://github.com/bjedrocha/avatar_magick) plugin.
 
 ## <a name="processors"></a>Processors
 - Resize and pad an image: `.convert('-resize 186x104 -background white -gravity center -extent 186x104')`
@@ -40,7 +40,9 @@ You might want to include a name, brief description, author and link to a gist/r
 - Add me!
 
 ## <a name="plugins"></a>Plugins
-* [imagemagick](http://markevans.github.io/dragonfly/imagemagick/) - A plugin for configuring an ImageMagick integration.
+* [imagemagick](http://markevans.github.io/dragonfly/imagemagick/) - A plugin for configuring an ImageMagick 
+integration.
+* [avatar_magick](https://github.com/bjedrocha/avatar_magick) - A plugin for generating Gmail style initials avatars.
 
 ## <a name="misc"></a>Various
 * [magickly](https://github.com/afeld/magickly) gem - image manipulation as a (plugin-able) service
