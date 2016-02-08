@@ -28,6 +28,8 @@ You might want to include a name, brief description, author and link to a gist/r
 * [PostgresDataStore](https://gist.github.com/hmans/cf18d182c51fb9191df6): uses PostgreSQL's native Large Object mechanism, so it's very (extremely!) fast and happily works with files > 1GB.
 * The [dragonfly-activerecord](https://github.com/mezis/dragonfly-activerecord#dragonfly-activerecord) gem is a drop-in, database-backed store implementation, tested with Ruby 1.9 to 2.1, with SQLite, MySQL, or PostgreSQL.
 * [Dropbox data store](https://github.com/dleavitt/dragonfly-dropbox_data_store) - Dropbox-backed data store. Much easier to manage than S3.
+* [Mongoid data store](https://github.com/tomasc/dragonfly-mongoid_data_store) - Store in MongoDB via Mongoid using GridFS.
+* [Moped data store](https://github.com/tomasc/dragonfly-moped_data_store) - Store in MongoDB via Moped using GridFS.
 
 ## <a name="generators"></a>Generators
 * initial_avatar - generates Gmail style initials avatars. Accepts options text color, background color, size, and font. This generator is available as part of the [avatar_magick](https://github.com/bjedrocha/avatar_magick) plugin.
@@ -35,9 +37,15 @@ You might want to include a name, brief description, author and link to a gist/r
 ## <a name="processors"></a>Processors
 - Resize and pad an image: `.convert('-resize 186x104 -background white -gravity center -extent 186x104')`
 - [Watermark](http://www.tablexi.com/blog/2013/03/how-to-add-watermarks-to-your-photos/developers/) - Bradley Schaefer (<bradley@tablexi.com>)
+- [dragonfly_harfbuzz](https://github.com/tomasc/dragonfly_harfbuzz) – Renders image of a text from supplied font file
 
-## <a name="analysers"></a>Analysers
-- Add me!
+## <a name="analysers_processors"></a>Analysers
+- [dragonfly_audio](https://github.com/tomasc/dragonfly_audio) – Reads properties of an audio file
+
+## <a name="analysers_processors"></a>Analysers & Processors
+- [dragonfly_pdf](https://github.com/tomasc/dragonfly_pdf) – Reads properties of a PDF and providers range of processors to manipulate PDFs
+- [dragonfly_svg](https://github.com/tomasc/dragonfly_svg) – Reads properties of a SVG and providers range of processors to manipulate SVGs
+- [dragonfly_phantomjs](https://github.com/tomasc/dragonfly_phantomjs) – Uses PhantomJS headless browser to convert HTML or SVG documents to GIF, JPEG, PDF or PNG
 
 ## <a name="plugins"></a>Plugins
 * [imagemagick](http://markevans.github.io/dragonfly/imagemagick/) - A plugin for configuring an ImageMagick 
