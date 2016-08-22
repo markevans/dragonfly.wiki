@@ -37,7 +37,9 @@ You might want to include a name, brief description, author and link to a gist/r
 ## <a name="processors"></a>Processors
 - Resize and pad an image: `.convert('-resize 186x104 -background white -gravity center -extent 186x104')`
 - [Watermark](http://www.tablexi.com/blog/2013/03/how-to-add-watermarks-to-your-photos/developers/) - Bradley Schaefer (<bradley@tablexi.com>)
+- [dragonfly_fonts](https://github.com/tomasc/dragonfly_fonts) - Wraps common font-related tasks into Dragonfly analysers and processors.
 - [dragonfly_harfbuzz](https://github.com/tomasc/dragonfly_harfbuzz) – Renders image of a text from supplied font file
+- [dragonfly_libvips](https://github.com/tomasc/dragonfly_libvips) - Dragonfly analysers and processors for libvips image processing library.
 
 ## <a name="analysers_processors"></a>Analysers
 - [dragonfly_audio](https://github.com/tomasc/dragonfly_audio) – Reads properties of an audio file
