@@ -19,10 +19,8 @@ You might want to include a name, brief description, author and link to a gist/r
 --------------------------------------------------------------------------------
 
 ## <a name="datastores"></a>Data stores
-* [RemoteDataStore]
-(https://github.com/afeld/magickly/blob/master/lib/dragonfly/data_storage/remote_data_store.rb) - fetch images from remote urls (meaning the images are read-only - part of [magickly](https://github.com/afeld/magickly))
-* [JoyentMantaDataStore]
-(https://github.com/onyxrev/dragonfly-manta_data_store) - store and access objects in the [Joyent Manta](https://www.joyent.com/object-storage) distributed cloud storage platform.
+* [RemoteDataStore](https://github.com/afeld/magickly/blob/master/lib/dragonfly/data_storage/remote_data_store.rb) - fetch images from remote urls (meaning the images are read-only - part of [magickly](https://github.com/afeld/magickly))
+* [JoyentMantaDataStore](https://github.com/onyxrev/dragonfly-manta_data_store) - store and access objects in the [Joyent Manta](https://www.joyent.com/object-storage) distributed cloud storage platform.
 * [MogileFSDataStore](https://github.com/enmasse-entertainment/dragonfly-mogilefs) - Jamie Winsor (<jamie@enmasse.com>) - retrieve and store in [MogileFS](http://danga.com/mogilefs/), a distributed file store
 * [RelationalDataStore](https://github.com/captainmike/dragonfly/blob/master/lib/dragonfly/data_storage/relational_data_store.rb) - Captain Mike (<mike@captain-refactor.co.za>) - store files in a relational database (such as SQLite or PostgreSQL)
 * [PostgresDataStore](https://gist.github.com/hmans/cf18d182c51fb9191df6): uses PostgreSQL's native Large Object mechanism, so it's very (extremely!) fast and happily works with files > 1GB.
