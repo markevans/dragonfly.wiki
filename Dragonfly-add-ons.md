@@ -53,7 +53,7 @@ You might want to include a name, brief description, author and link to a gist/r
 * [imagemagick](http://markevans.github.io/dragonfly/imagemagick/) - A plugin for configuring an ImageMagick 
 integration.
 * [avatar_magick](https://github.com/bjedrocha/avatar_magick) - A plugin for generating Gmail style initials avatars.
-- [dragonfly_libvips](https://github.com/tomasc/dragonfly_libvips) - Dragonfly analysers and processors for libvips image processing library.
+* [dragonfly_libvips](https://github.com/tomasc/dragonfly_libvips) - Dragonfly analysers and processors for libvips image processing library.
 
 ## <a name="misc"></a>Various
 * [magickly](https://github.com/afeld/magickly) gem - image manipulation as a (plugin-able) service
