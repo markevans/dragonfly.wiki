@@ -37,6 +37,7 @@ You might want to include a name, brief description, author and link to a gist/r
 - Resize and pad an image: `.convert('-resize 186x104 -background white -gravity center -extent 186x104')`
 - [Watermark](http://www.tablexi.com/blog/2013/03/how-to-add-watermarks-to-your-photos/developers/) - Bradley Schaefer (<bradley@tablexi.com>)
 - [dragonfly_harfbuzz](https://github.com/tomasc/dragonfly_harfbuzz) – Renders image of a text from supplied font file
+- [dragonfly_chrome_headless](https://github.com/tomasc/dragonfly_chrome_headless) – Converts HTML to PDF using headless Chrome via the [html-pdf-chrome](https://github.com/westy92/html-pdf-chrome) package
 
 ## <a name="analysers_processors"></a>Analysers
 - [dragonfly_audio](https://github.com/tomasc/dragonfly_audio) – Reads properties of an audio file
