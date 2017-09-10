@@ -29,6 +29,7 @@ You might want to include a name, brief description, author and link to a gist/r
 * [Mongoid data store](https://github.com/tomasc/dragonfly-mongoid_data_store) - Store in MongoDB via Mongoid using GridFS.
 * [Moped data store](https://github.com/tomasc/dragonfly-moped_data_store) - Store in MongoDB via Moped using GridFS.
 * [Google data store](https://rubygems.org/gems/dragonfly-google_data_store) - Store on Google Cloud Storage
+* [Imgur data store](https://github.com/dncrht/dragonfly-imgur_data_store) - Store images in [Imgur](https://imgur.com)
 
 ## <a name="generators"></a>Generators
 * initial_avatar - generates Gmail style initials avatars. Accepts options text color, background color, size, and font. This generator is available as part of the [avatar_magick](https://github.com/bjedrocha/avatar_magick) plugin.
