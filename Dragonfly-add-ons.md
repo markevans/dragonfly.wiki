@@ -51,7 +51,7 @@ You might want to include a name, brief description, author and link to a gist/r
 - [dragonfly_libvips](https://github.com/tomasc/dragonfly_libvips) - Dragonfly analysers and processors for libvips image processing library.
 
 ## <a name="plugins"></a>Plugins
-* [imagemagick](http://markevans.github.io/dragonfly/imagemagick/) - A plugin for configuring an ImageMagick 
+* [imagemagick](http://markevans.github.io/dragonfly/imagemagick) - A plugin for configuring an ImageMagick 
 integration.
 * [avatar_magick](https://github.com/bjedrocha/avatar_magick) - A plugin for generating Gmail style initials avatars.
 * [dragonfly_libvips](https://github.com/tomasc/dragonfly_libvips) - Dragonfly analysers and processors for libvips image processing library.
