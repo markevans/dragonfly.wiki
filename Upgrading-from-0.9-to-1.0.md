@@ -15,7 +15,7 @@ Here is a basic flow for upgrading most rails apps.
   - If you're using more than one Dragonfly app then add a line for each in config/initializers/dragonfly.rb
     `Rails.application.middleware.use Dragonfly::Middleware, :images`
     `Rails.application.middleware.use Dragonfly::Middleware, :assets`
-7. Check correct usage of rack-cache - see http://markevans.github.io/dragonfly/rails/#caching
+7. Check correct usage of rack-cache - see http://markevans.github.io/dragonfly/rails#caching
 8. Update dragonfly.rb with any custom configuration you had in old_dragonfly.rb, but with the new syntax - see the sections below for more details. Afterwards you can delete old_dragonfly.rb
 9. Change `xxx_accessor` to `dragonfly_accessor` in models
   - If using multiple Dragonfly apps then add the `:app` option to specify which app the accessor refers to (not necessary if only using one) e.g. `dragonfly_accessor :app => :images`
@@ -327,7 +327,7 @@ app.configure do
   processor :crop, MyCropProcessor.new
 end
 ```
-This way processors can individually implement `update_url` to update the url when they're used (optional - see http://markevans.github.io/dragonfly/processors/#implementing-the-processor).
+This way processors can individually implement `update_url` to update the url when they're used (optional - see http://markevans.github.io/dragonfly/processors#implementing-the-processor).
 
 The same goes for analysers and generators.
 
