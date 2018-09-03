@@ -23,7 +23,7 @@ Here is a basic flow for upgrading most rails apps.
 
 Phew! Hopefully that is all!!
 
-###Dragonfly apps
+### Dragonfly apps
 
 Previously Dragonfly apps were all named and referred to using e.g.
 ```ruby
