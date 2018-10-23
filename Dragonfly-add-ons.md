@@ -34,6 +34,7 @@ You might want to include a name, brief description, author and link to a gist/r
 
 ## <a name="generators"></a>Generators
 * initial_avatar - generates Gmail style initials avatars. Accepts options text color, background color, size, and font. This generator is available as part of the [avatar_magick](https://github.com/bjedrocha/avatar_magick) plugin.
+* [dragonfly_puppeteer](https://github.com/tomasc/dragonfly_puppeteer) – Dragonfly plugin that uses Puppeteer to generate screenshots and PDFs
 
 ## <a name="processors"></a>Processors
 - Resize and pad an image: `.convert('-resize 186x104 -background white -gravity center -extent 186x104')`
