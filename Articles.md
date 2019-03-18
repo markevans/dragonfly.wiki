@@ -19,11 +19,6 @@ http://www.sitepoint.com/file-uploads-dragonfly/
 June 18th, 2014
 Ilya Bodrov-Krukowski (Sitepoint)
 
-- **Using Dragonfly to Upload Images in Ruby**
-http://blog.teamtreehouse.com/using-dragonfly-upload-images-ruby
-June 5th, 2014
-Jason Seifer (Treehouse)
-
 - **Boosting dragonfly with nginx**
 http://lambda.fortytools.com/post/87819251971/boosting-dragonfly-with-nginx
 June 2014
