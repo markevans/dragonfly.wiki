@@ -1,4 +1,4 @@
-- [General Documentation](http://markevans.github.com/dragonfly)
+- [General Documentation](http://markevans.github.io/dragonfly)
 - [Articles](wiki/Articles)
 - [Add-ons](wiki/Dragonfly-add-ons)
 - [Upgrading from 0.9 to 1.0](wiki/Upgrading-from-0.9-to-1.0)
